@@ -46,8 +46,8 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="p-4 space-y-3">
-          <h3 className="font-semibold text-sm line-clamp-2 min-h-[2.5rem] leading-tight">
-            {product.name}
+          <h3 className="font-semibold text-sm min-h-[2.5rem] leading-tight overflow-hidden">
+            <span className="block line-clamp-2">{product.name}</span>
           </h3>
 
           <div className="flex items-center gap-1">
