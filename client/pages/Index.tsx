@@ -4,6 +4,11 @@ import { RecommendationGrid } from "../components/RecommendationGrid";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { ShoppingCart, Truck, Shield, DollarSign } from "lucide-react";
+import {
+  getRecommendations,
+  getSampleQueries,
+  productDatabase,
+} from "../lib/recommendations";
 
 interface Product {
   id: string;
@@ -15,93 +20,6 @@ interface Product {
   image: string;
   badge?: string;
 }
-
-const mockRecommendations: Record<string, Product[]> = {
-  baby: [
-    {
-      id: "1",
-      name: "Pampers Baby Dry Overnight Diapers, Size 3, 144 Count",
-      price: 39.97,
-      originalPrice: 49.97,
-      rating: 4.6,
-      reviewCount: 1234,
-      image:
-        "https://images.pexels.com/photos/12939229/pexels-photo-12939229.jpeg",
-      badge: "Best Seller",
-    },
-    {
-      id: "2",
-      name: "Dr. Brown's Natural Flow Anti-Colic Baby Bottles, 8oz, 4-Pack",
-      price: 19.99,
-      originalPrice: 24.99,
-      rating: 4.4,
-      reviewCount: 876,
-      image:
-        "https://images.pexels.com/photos/20387764/pexels-photo-20387764.jpeg",
-    },
-    {
-      id: "3",
-      name: "Enfamil NeuroPro Baby Formula Powder, 28.3 oz Can",
-      price: 34.98,
-      rating: 4.5,
-      reviewCount: 543,
-      image:
-        "https://images.pexels.com/photos/21268301/pexels-photo-21268301.jpeg",
-    },
-    {
-      id: "4",
-      name: "Carter's Baby 5-Pack Short-Sleeve Bodysuits",
-      price: 14.99,
-      originalPrice: 19.99,
-      rating: 4.7,
-      reviewCount: 2341,
-      image:
-        "https://images.pexels.com/photos/11517555/pexels-photo-11517555.jpeg",
-    },
-    {
-      id: "5",
-      name: "Baby Trend Expedition Jogger Stroller, Millennium",
-      price: 129.99,
-      originalPrice: 159.99,
-      rating: 4.3,
-      reviewCount: 432,
-      image:
-        "https://images.pexels.com/photos/5224344/pexels-photo-5224344.jpeg",
-      badge: "Free Shipping",
-    },
-    {
-      id: "6",
-      name: "Fisher-Price Rock 'n Play Portable Bassinet",
-      price: 89.99,
-      rating: 4.8,
-      reviewCount: 1876,
-      image:
-        "https://images.pexels.com/photos/9951401/pexels-photo-9951401.jpeg",
-    },
-  ],
-  diapers: [
-    {
-      id: "7",
-      name: "Huggies Little Snugglers Baby Diapers, Size 2, 184 Count",
-      price: 44.99,
-      originalPrice: 54.99,
-      rating: 4.7,
-      reviewCount: 1654,
-      image:
-        "https://images.pexels.com/photos/12939229/pexels-photo-12939229.jpeg",
-      badge: "Best Value",
-    },
-    {
-      id: "8",
-      name: "Honest Company Baby Diapers, Size 1, 160 Count",
-      price: 39.99,
-      rating: 4.5,
-      reviewCount: 987,
-      image:
-        "https://images.pexels.com/photos/12939229/pexels-photo-12939229.jpeg",
-    },
-  ],
-};
 
 const categories = [
   "Baby Care",
@@ -117,26 +35,16 @@ const categories = [
 export default function Index() {
   const [searchResults, setSearchResults] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [resultCategory, setResultCategory] = useState("");
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    const lowerQuery = query.toLowerCase();
-
-    // Simple recommendation logic
-    if (
-      lowerQuery.includes("baby") ||
-      lowerQuery.includes("newborn") ||
-      lowerQuery.includes("infant") ||
-      lowerQuery.includes("kid")
-    ) {
-      setSearchResults(mockRecommendations.baby);
-    } else if (lowerQuery.includes("diaper")) {
-      setSearchResults(mockRecommendations.diapers);
-    } else {
-      // Default to baby products for demo
-      setSearchResults(mockRecommendations.baby.slice(0, 4));
-    }
+    const { products, category } = getRecommendations(query);
+    setSearchResults(products);
+    setResultCategory(category);
   };
+
+  const sampleQueries = getSampleQueries();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
@@ -185,6 +93,24 @@ export default function Index() {
             onSearch={handleSearch}
             placeholder="What do you need? (e.g., 'I have a new baby')"
           />
+
+          {/* Sample Queries */}
+          <div className="mt-6">
+            <p className="text-sm text-gray-600 mb-3">Try these examples:</p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {sampleQueries.map((query) => (
+                <Button
+                  key={query}
+                  variant="outline"
+                  size="sm"
+                  className="text-xs rounded-full border-primary/30 hover:bg-primary/10"
+                  onClick={() => handleSearch(query)}
+                >
+                  {query}
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Value Props */}
@@ -228,7 +154,7 @@ export default function Index() {
           <div className="mb-12">
             <RecommendationGrid
               products={searchResults}
-              title={`Recommended for: "${searchQuery}"`}
+              title={`${resultCategory} Recommendations for: "${searchQuery}"`}
             />
           </div>
         )}
@@ -256,7 +182,7 @@ export default function Index() {
         {searchResults.length === 0 && (
           <div>
             <RecommendationGrid
-              products={mockRecommendations.baby.slice(0, 4)}
+              products={productDatabase.baby.slice(0, 4)}
               title="Popular Baby & Kids Items"
             />
           </div>
