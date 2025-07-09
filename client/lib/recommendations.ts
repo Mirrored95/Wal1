@@ -93,10 +93,20 @@ export const productDatabase: Record<string, Product[]> = {
       image:
         "https://images.pexels.com/photos/20387764/pexels-photo-20387764.jpeg",
     },
+    {
+      id: "9",
+      name: "Twin XL Mattress Topper, Memory Foam",
+      price: 49.99,
+      originalPrice: 69.99,
+      rating: 4.3,
+      reviewCount: 723,
+      image:
+        "https://images.pexels.com/photos/11517555/pexels-photo-11517555.jpeg",
+    },
   ],
   kitchen: [
     {
-      id: "9",
+      id: "10",
       name: "Instant Pot Duo 7-in-1 Electric Pressure Cooker, 6 Quart",
       price: 79.95,
       originalPrice: 99.95,
@@ -105,6 +115,82 @@ export const productDatabase: Record<string, Product[]> = {
       image:
         "https://images.pexels.com/photos/21268301/pexels-photo-21268301.jpeg",
       badge: "Rollback",
+    },
+    {
+      id: "11",
+      name: "Ninja Foodi Personal Blender with 18 oz Cup",
+      price: 39.99,
+      rating: 4.5,
+      reviewCount: 1234,
+      image:
+        "https://images.pexels.com/photos/5224344/pexels-photo-5224344.jpeg",
+    },
+  ],
+  home: [
+    {
+      id: "12",
+      name: "Better Homes & Gardens 8-Cube Storage Organizer",
+      price: 59.99,
+      originalPrice: 79.99,
+      rating: 4.4,
+      reviewCount: 2341,
+      image:
+        "https://images.pexels.com/photos/9951401/pexels-photo-9951401.jpeg",
+      badge: "Best Seller",
+    },
+    {
+      id: "13",
+      name: "Mainstays 54'' Floor Lamp with Reading Light",
+      price: 24.88,
+      rating: 4.2,
+      reviewCount: 876,
+      image:
+        "https://images.pexels.com/photos/12939229/pexels-photo-12939229.jpeg",
+    },
+  ],
+  electronics: [
+    {
+      id: "14",
+      name: "onn. 32'' Class HD Roku Smart TV",
+      price: 98.0,
+      originalPrice: 128.0,
+      rating: 4.3,
+      reviewCount: 1567,
+      image:
+        "https://images.pexels.com/photos/20387764/pexels-photo-20387764.jpeg",
+      badge: "Special Buy",
+    },
+    {
+      id: "15",
+      name: "Apple AirPods (3rd Generation)",
+      price: 169.99,
+      originalPrice: 179.99,
+      rating: 4.8,
+      reviewCount: 4321,
+      image:
+        "https://images.pexels.com/photos/21268301/pexels-photo-21268301.jpeg",
+    },
+  ],
+  fitness: [
+    {
+      id: "16",
+      name: "Everyday Essentials Steel Frame Pool Set, 15-Foot",
+      price: 199.99,
+      originalPrice: 249.99,
+      rating: 4.1,
+      reviewCount: 543,
+      image:
+        "https://images.pexels.com/photos/5224344/pexels-photo-5224344.jpeg",
+    },
+    {
+      id: "17",
+      name: "Gold's Gym Adjustable Dumbbells, 40 lbs",
+      price: 79.99,
+      rating: 4.6,
+      reviewCount: 987,
+      image:
+        "https://images.pexels.com/photos/11517555/pexels-photo-11517555.jpeg",
+      badge: "Clearance",
     },
   ],
 };
@@ -135,6 +221,7 @@ const searchKeywords: Record<string, string[]> = {
     "study",
     "laptop",
     "textbook",
+    "studying",
   ],
   kitchen: [
     "kitchen",
@@ -145,6 +232,45 @@ const searchKeywords: Record<string, string[]> = {
     "pot",
     "pan",
     "microwave",
+    "blender",
+    "instant pot",
+  ],
+  home: [
+    "home",
+    "house",
+    "apartment",
+    "decor",
+    "furniture",
+    "organizing",
+    "storage",
+    "living room",
+    "bedroom",
+    "lamp",
+    "decoration",
+  ],
+  electronics: [
+    "electronics",
+    "tv",
+    "television",
+    "phone",
+    "tablet",
+    "computer",
+    "tech",
+    "gadget",
+    "airpods",
+    "headphones",
+  ],
+  fitness: [
+    "fitness",
+    "workout",
+    "exercise",
+    "gym",
+    "health",
+    "sports",
+    "dumbbells",
+    "pool",
+    "swimming",
+    "outdoor",
   ],
 };
 
@@ -166,9 +292,13 @@ export function getRecommendations(query: string): {
     }
   }
 
-  // Default to baby products if no specific match
+  // Default to mixed popular products if no specific match
+  const defaultProducts = [
+    ...productDatabase.electronics.slice(0, 2),
+    ...productDatabase.home.slice(0, 2),
+  ];
   return {
-    products: productDatabase.baby.slice(0, 4),
+    products: defaultProducts,
     category: "Popular Items",
   };
 }
@@ -178,8 +308,8 @@ export function getSampleQueries(): string[] {
     "I have a new baby",
     "Starting college next month",
     "Need kitchen essentials",
-    "Baby diapers and formula",
-    "Dorm room furniture",
-    "Cooking for beginners",
+    "Decorating my living room",
+    "Setting up home gym",
+    "Looking for electronics deals",
   ];
 }
