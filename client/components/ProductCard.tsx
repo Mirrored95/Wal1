@@ -47,7 +47,17 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="p-4 space-y-3">
           <h3 className="font-semibold text-sm min-h-[2.5rem] leading-tight overflow-hidden">
-            <span className="block line-clamp-2">{product.name}</span>
+            <div
+              className="line-clamp-2"
+              style={{
+                display: "-webkit-box",
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+              }}
+            >
+              {product.name}
+            </div>
           </h3>
 
           <div className="flex items-center gap-1">
