@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { SearchBox } from "../components/SearchBox";
 import { RecommendationGrid } from "../components/RecommendationGrid";
+import { PerksSection } from "../components/PerksSection";
+import { StoreLocator } from "../components/StoreLocator";
 import { Button } from "../components/ui/button";
 import { Card, CardContent } from "../components/ui/card";
 import { ShoppingCart, Truck, Shield, DollarSign } from "lucide-react";
@@ -22,13 +24,13 @@ interface Product {
 }
 
 const categories = [
-  "Baby Care",
   "Electronics",
-  "Home & Garden",
-  "Clothing",
+  "Home Decor",
+  "Kitchen",
+  "Fitness",
+  "Baby Care",
+  "College Dorm",
   "Grocery",
-  "Health & Wellness",
-  "Sports & Outdoors",
   "Automotive",
 ];
 
@@ -182,8 +184,11 @@ export default function Index() {
         {searchResults.length === 0 && (
           <div>
             <RecommendationGrid
-              products={productDatabase.baby.slice(0, 4)}
-              title="Popular Baby & Kids Items"
+              products={[
+                ...productDatabase.electronics.slice(0, 2),
+                ...productDatabase.home.slice(0, 2),
+              ]}
+              title="Trending Items"
             />
           </div>
         )}
